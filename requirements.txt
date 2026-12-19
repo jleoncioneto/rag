@@ -1,11 +1,17 @@
-streamlit>=1.40
-langchain>=0.3
-langchain-community>=0.3
-langchain-openai>=0.2
-langchain-chroma>=0.2
-langchain-text-splitters>=0.3
-chromadb>=0.5
-pypdf>=5.0
-anthropic
-python-dotenv>=1.0
-pandas
+# Versoes fixadas (auditoria de seguranca 2026-12-19).
+# Rode "pip-audit -r requirements.txt" periodicamente.
+# Alertas conhecidos sem correcao publicada ate 2026-12-19:
+#   chromadb 1.5.9 (PYSEC-2026-311/3813/3814/3815): afetam o modo servidor HTTP;
+#     aqui o Chroma roda embutido no processo, sem servidor -> nao exploravel.
+#   orjson 3.13.0 (dependencia do chromadb, PYSEC-2026-4403..4406): baixo risco.
+streamlit==1.68.0
+langchain==1.7.0
+langchain-community==0.4.2
+langchain-openai==1.8.11
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+pypdf==7.4.2
+anthropic==2.23.0
+python-dotenv==1.2.4
+pandas==3.1.2
