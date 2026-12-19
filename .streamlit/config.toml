@@ -1,0 +1,13 @@
+# Seguranca: o app so aceita conexoes da propria maquina.
+# Para compartilhar na rede, coloque autenticacao na frente antes de mudar isto.
+[server]
+address = "localhost"
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Esconde detalhes tecnicos de erros para quem usa o app
+showErrorDetails = false

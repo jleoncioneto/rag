@@ -2,6 +2,8 @@
 
 Execute com:  .venv\\Scripts\\streamlit run app.py
 """
+import logging
+
 import pandas as pd
 import streamlit as st
 
@@ -11,6 +13,7 @@ from rag.ingest import list_source_files, load_documents, split_documents
 from rag.retriever import build_vectorstore, search
 
 st.set_page_config(page_title="Xperiun · RAG interno", layout="wide")
+logger = logging.getLogger("rag.app")
 
 
 # ---------------------------------------------------------------- cache / estado
@@ -236,8 +239,10 @@ def page_chat():
             render_chunk_cards(results)
         try:
             answer = st.write_stream(stream_answer(question, results))
-        except Exception as exc:  # mostra o erro da API na tela em vez de derrubar o app
-            st.error(f"Erro ao chamar o Claude: {exc}")
+        except Exception:
+            # Detalhes técnicos vão só para o log do servidor, não para a tela
+            logger.exception("Falha ao chamar o Claude")
+            st.error("Não foi possível gerar a resposta agora. Tente novamente; se persistir, verifique o log do servidor.")
             return
     history.append({"question": question, "chunks": results, "answer": answer})
 
