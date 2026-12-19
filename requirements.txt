@@ -1,0 +1,11 @@
+streamlit>=1.40
+langchain>=0.3
+langchain-community>=0.3
+langchain-openai>=0.2
+langchain-chroma>=0.2
+langchain-text-splitters>=0.3
+chromadb>=0.5
+pypdf>=5.0
+anthropic
+python-dotenv>=1.0
+pandas

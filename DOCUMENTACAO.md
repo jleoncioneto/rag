@@ -1,10 +1,10 @@
-# Documentação do projeto RAG
+﻿# Documentação do projeto RAG
 
 ## Objetivo e escopo
 
 Chat interno da Xperiun para consultar contratos, reajustes, políticas de preços e fornecedores e regras do time de receita. O público inclui vendas, pós-vendas, compliance, compras e lideranças. Os trechos recuperados devem aparecer antes da resposta para permitir conferir sua origem.
 
-Os requisitos estão em `PRD.md` e `SPEC.md` no projeto local. `docs/` contém a fonte documental do RAG; `contexto/` contém o contexto institucional. O conteúdo dessas pastas não acompanha esta publicação de documentação.
+Os requisitos estão em `PRD.md` e `SPEC.md` no projeto local. `docs/` contém a fonte documental do RAG; `contexto/` contém o contexto institucional. Essas pastas acompanham o código neste repositório.
 
 ## Implementação existente
 
@@ -36,7 +36,7 @@ O splitter usa separadores naturais; o tamanho e a sobreposição efetivos podem
 
 ## Execução local
 
-Estes comandos pressupõem acesso ao código e ao arquivo `requirements.txt` do projeto local. Esta publicação contém somente documentação.
+Estes comandos pressupõem acesso ao código e ao arquivo `requirements.txt` do projeto local. O código e os requisitos acompanham esta documentação.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -84,3 +84,4 @@ O prompt orienta a informar quando os trechos não contêm a resposta e a preser
 - PDFs sem texto extraível podem exigir OCR; não há etapa de OCR documentada no pipeline atual.
 - Chaves ausentes impedem a respectiva etapa. Falhas de autenticação, limite ou modelo devem ser conferidas na mensagem da API.
 - Esta entrega não validou autenticação de usuários, isolamento entre sessões ou implantação em produção.
+
